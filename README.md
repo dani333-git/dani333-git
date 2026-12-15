@@ -22,5 +22,5 @@
 </p>
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=cpp,c,py,js,html,css,linux,git,docker&theme=dark" alt="Tecnologías" />
+  <img src="https://skillicons.dev/icons?i=py,js,html,css,linux,git,cpp,c,kubernetes&theme=dark" alt="Tecnologías" />
 </p>
