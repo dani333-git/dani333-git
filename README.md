@@ -21,6 +21,5 @@
 <img src="https://www.gitskins.com/api/section/social?username=dani333-git&theme=github-dark&style=aura&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F258885028%3Fu%3D60db92166658b9579f95cb7327536dbc69144d66%26v%3D4&v=showcase-social-5" alt="Daniel social visual" />
 </p>
 
-<p align="center">
-  <img src="https://skillicons.dev/icons?i=py,js,html,css,linux,git,cpp,c,kubernetes&theme=dark" alt="Tecnologías" />
-</p>
+<h3 align="center">Tecnologías y Herramientas</h3>
+  <img src="https://skillicons.dev/icons?i=py,js,html,css,linux,git,cpp,c,kubernetes&theme=dark&perline=7" alt="Stack" />
