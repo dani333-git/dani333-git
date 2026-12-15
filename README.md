@@ -1,16 +1,19 @@
-## Hi there 👋
+<p align="center">
+<a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=dani333-git"><img src="https://www.gitskins.com/api/section/hero?username=dani333-git&theme=github-dark&style=aura&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F258885028%3Fu%3D60db92166658b9579f95cb7327536dbc69144d66%26v%3D4&v=showcase-hero-1" alt="Daniel hero visual" /></a>
+</p>
 
-<!--
-**dani333-git/dani333-git** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<p align="center">
+<img src="https://www.gitskins.com/api/section/projects?username=dani333-git&theme=github-dark&style=aura&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F258885028%3Fu%3D60db92166658b9579f95cb7327536dbc69144d66%26v%3D4&v=showcase-projects-2" alt="Daniel projects visual" />
+</p>
 
-Here are some ideas to get you started:
+<p align="center">
+<img src="https://www.gitskins.com/api/section/heatmap?username=dani333-git&theme=github-dark&variant=space-shooter&v=showcase-space-shooter-3" alt="Daniel contribution Space Shooter" />
+</p>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<p align="center">
+<img src="https://www.gitskins.com/api/section/stats?username=dani333-git&theme=github-dark&style=aura&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F258885028%3Fu%3D60db92166658b9579f95cb7327536dbc69144d66%26v%3D4&v=showcase-stats-4" alt="Daniel stats visual" />
+</p>
+
+<p align="center">
+<img src="https://www.gitskins.com/api/section/social?username=dani333-git&theme=github-dark&style=aura&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F258885028%3Fu%3D60db92166658b9579f95cb7327536dbc69144d66%26v%3D4&v=showcase-social-5" alt="Daniel social visual" />
+</p>
