@@ -5,8 +5,7 @@
 ### Mis Repositorios
 <!-- REPOS-LIST:START -->
 <p align="center">
-  <a href="https://github.com/dani333-git/Trabajofinal_interfaces"><img src="https://github-readme-stats.vercel.app/api/pin/?username=dani333-git&repo=Trabajofinal_interfaces&theme=github_dark&bg_color=0d1117&border_color=30363d&show_owner=false" alt="Trabajofinal_interfaces" /></a>
-  <a href="https://github.com/dani333-git/Practica_ArquitecturaCompus"><img src="https://github-readme-stats.vercel.app/api/pin/?username=dani333-git&repo=Practica_ArquitecturaCompus&theme=github_dark&bg_color=0d1117&border_color=30363d&show_owner=false" alt="Practica_ArquitecturaCompus" /></a>
+  <a href="https://github.com/dani333-git?tab=repositories"><img src="./projects-card.svg" alt="Mis Repositorios" /></a>
 </p>
 <!-- REPOS-LIST:END -->
 
