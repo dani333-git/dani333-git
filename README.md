@@ -4,8 +4,8 @@
 
 ### Mis Repositorios
 <!-- REPOS-LIST:START -->
+- **[Trabajofinal_interfaces](https://github.com/dani333-git/Trabajofinal_interfaces)** `JavaScript` — Trabajo final de Interfaces de usuario
 - **[Practica_ArquitecturaCompus](https://github.com/dani333-git/Practica_ArquitecturaCompus)** `C++` — Practica de arquitectura de computadores
-- **[Trabajofinal_interfaces](https://github.com/dani333-git/Trabajofinal_interfaces)** `JavaScript` — Sin descripción
 <!-- REPOS-LIST:END -->
 
 <p align="center">
