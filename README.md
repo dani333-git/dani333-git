@@ -2,9 +2,9 @@
 <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=dani333-git"><img src="https://www.gitskins.com/api/section/hero?username=dani333-git&theme=github-dark&style=aura&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F258885028%3Fu%3D60db92166658b9579f95cb7327536dbc69144d66%26v%3D4&v=showcase-hero-1" alt="Daniel hero visual" /></a>
 </p>
 
-<p align="center">
-<img src="https://www.gitskins.com/api/section/projects?username=dani333-git&theme=github-dark&style=aura&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F258885028%3Fu%3D60db92166658b9579f95cb7327536dbc69144d66%26v%3D4&v=showcase-projects-2" alt="Daniel projects visual" />
-</p>
+### Mis Repositorios
+<!-- REPOS-LIST:START -->
+<!-- REPOS-LIST:END -->
 
 <p align="center">
 <img src="https://www.gitskins.com/api/section/heatmap?username=dani333-git&theme=github-dark&variant=space-shooter&v=showcase-space-shooter-3" alt="Daniel contribution Space Shooter" />
