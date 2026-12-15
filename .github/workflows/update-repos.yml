@@ -15,7 +15,7 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Generar tarjetas con todos los lenguajes
+      - name: Generar tarjetas con espaciado uniforme
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
@@ -31,6 +31,22 @@ jobs:
               req = urllib.request.Request(url, headers=headers)
               with urllib.request.urlopen(req) as resp:
                   return json.loads(resp.read().decode())
+
+          def calc_text_width(text):
+              # Ancho calibrado en píxeles para font-size="12" sans-serif
+              narrow = set("ijlI1.,:;|!()[]' ")
+              wide = set("MWm@%#&")
+              width = 0.0
+              for ch in text:
+                  if ch in narrow:
+                      width += 3.4
+                  elif ch in wide:
+                      width += 9.5
+                  elif ch.isupper():
+                      width += 7.8
+                  else:
+                      width += 6.5
+              return width
 
           repos = get_json(f"https://api.github.com/users/{user}/repos?per_page=100&sort=updated")
           filtered = [r for r in repos if r["name"] != user and not r["fork"]]
@@ -61,7 +77,6 @@ jobs:
               name = html.escape(r["name"][:34])
               desc = html.escape((r["description"] or "Sin descripción")[:54])
 
-              # Obtener todos los lenguajes del repositorio ordenados por uso
               langs_data = get_json(r["languages_url"])
               langs = list(langs_data.keys()) if langs_data else ([r["language"]] if r["language"] else ["Code"])
 
@@ -69,13 +84,13 @@ jobs:
               svg.append(f'<text x="{x+16}" y="{y+28}" fill="#58a6ff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600">{name}</text>')
               svg.append(f'<text x="{x+16}" y="{y+52}" fill="#8b949e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">{desc}</text>')
 
-              # Dibujar cada lenguaje con su círculo de color en fila
-              curr_x = x + 16
-              for lang in langs[:4]:  # Muestra hasta 4 lenguajes para que no desborde la tarjeta
+              curr_x = x + 16.0
+              for lang in langs[:4]:
                   dot_color = colors.get(lang, "#8b949e")
-                  svg.append(f'<circle cx="{curr_x+5}" cy="{y+80}" r="5" fill="{dot_color}"/>')
-                  svg.append(f'<text x="{curr_x+15}" y="{y+84}" fill="#8b949e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">{html.escape(lang)}</text>')
-                  curr_x += 24 + len(lang) * 7.2
+                  svg.append(f'<circle cx="{curr_x + 5:.1f}" cy="{y + 80}" r="5" fill="{dot_color}"/>')
+                  svg.append(f'<text x="{curr_x + 15:.1f}" y="{y + 84}" fill="#8b949e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">{html.escape(lang)}</text>')
+                  # 15px (círculo + espacio) + ancho real del texto + 18px de separación fija entre lenguajes
+                  curr_x += 15.0 + calc_text_width(lang) + 18.0
 
           svg.append('</svg>')
 
@@ -102,5 +117,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add projects-card.svg README.md
-          git diff --staged --quiet || git commit -m "Actualiza tarjetas con todos los lenguajes"
+          git diff --staged --quiet || git commit -m "Ajusta espaciado uniforme de lenguajes"
           git push
