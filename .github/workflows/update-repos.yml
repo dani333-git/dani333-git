@@ -2,12 +2,11 @@ name: Actualizar lista de repositorios
 
 on:
   schedule:
-    # Se ejecuta automáticamente todos los días a las 00:00 UTC
     - cron: '0 0 * * *'
-  workflow_dispatch: # Permite ejecutarlo manualmente con un botón
+  workflow_dispatch:
 
 permissions:
-  contents: write # Permiso necesario para modificar el README.md
+  contents: write
 
 jobs:
   update-readme:
@@ -19,25 +18,26 @@ jobs:
       - name: Generar lista de repositorios y actualizar README
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_USER: ${{ github.repository_owner }}
         run: |
-          python3 -c '
+          python3 << 'EOF'
           import os, re, urllib.request, json
 
-          user = "dani333-git"
+          user = os.environ["GH_USER"]
+          token = os.environ["GH_TOKEN"]
           url = f"https://api.github.com/users/{user}/repos?per_page=100&sort=updated"
-          req = urllib.request.Request(url, headers={"Authorization": f"Bearer {os.environ[\"GH_TOKEN\"]}"})
-          
+          req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+
           with urllib.request.urlopen(req) as resp:
               repos = json.loads(resp.read().decode())
 
           lines = []
           for r in repos:
-              # Excluye el propio repo de perfil y los forks (quita "or r[\"fork\"]" si quieres incluir forks)
               if r["name"] == user or r["fork"]:
                   continue
               desc = r["description"] or "Sin descripción"
-              lang = f" `{r[\"language\"]}`" if r["language"] else ""
-              lines.append(f"- **[{r[\"name\"]}]({r[\"html_url\"]})**{lang} — {desc}")
+              lang = f" `{r['language']}`" if r["language"] else ""
+              lines.append(f"- **[{r['name']}]({r['html_url']})**{lang} — {desc}")
 
           content = "\n".join(lines) if lines else "_No hay repositorios públicos todavía._"
 
@@ -53,7 +53,7 @@ jobs:
 
           with open("README.md", "w", encoding="utf-8") as f:
               f.write(new_readme)
-          '
+          EOF
 
       - name: Guardar cambios en README.md
         run: |
