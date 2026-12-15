@@ -15,7 +15,7 @@ jobs:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Generar lista de repositorios y actualizar README
+      - name: Generar tarjetas visuales de repositorios y actualizar README
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
@@ -31,15 +31,20 @@ jobs:
           with urllib.request.urlopen(req) as resp:
               repos = json.loads(resp.read().decode())
 
-          lines = []
+          cards = ['<p align="center">']
+          count = 0
           for r in repos:
+              # Excluye el propio repo de perfil y los forks (quita "or r['fork']" si quieres incluir forks)
               if r["name"] == user or r["fork"]:
                   continue
-              desc = r["description"] or "Sin descripción"
-              lang = f" `{r['language']}`" if r["language"] else ""
-              lines.append(f"- **[{r['name']}]({r['html_url']})**{lang} — {desc}")
+              name = r["name"]
+              repo_url = r["html_url"]
+              img_url = f"https://github-readme-stats.vercel.app/api/pin/?username={user}&repo={name}&theme=github_dark&bg_color=0d1117&border_color=30363d&show_owner=false"
+              cards.append(f'  <a href="{repo_url}"><img src="{img_url}" alt="{name}" /></a>')
+              count += 1
+          cards.append('</p>')
 
-          content = "\n".join(lines) if lines else "_No hay repositorios públicos todavía._"
+          content = "\n".join(cards) if count > 0 else "_No hay repositorios públicos todavía._"
 
           with open("README.md", "r", encoding="utf-8") as f:
               readme = f.read()
@@ -60,5 +65,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --staged --quiet || git commit -m "Actualiza lista de repositorios automáticamente"
+          git diff --staged --quiet || git commit -m "Actualiza tarjetas de repositorios"
           git push
