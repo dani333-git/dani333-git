@@ -1,4 +1,4 @@
-name: Actualizar lista de repositorios
+name: Actualizar tarjeta de repositorios
 
 on:
   schedule:
@@ -9,49 +9,86 @@ permissions:
   contents: write
 
 jobs:
-  update-readme:
+  update-card:
     runs-on: ubuntu-latest
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
 
-      - name: Generar tarjetas visuales de repositorios y actualizar README
+      - name: Generar tarjetas con todos los lenguajes
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GH_USER: ${{ github.repository_owner }}
         run: |
           python3 << 'EOF'
-          import os, re, urllib.request, json
+          import os, re, urllib.request, json, html
 
           user = os.environ["GH_USER"]
           token = os.environ["GH_TOKEN"]
-          url = f"https://api.github.com/users/{user}/repos?per_page=100&sort=updated"
-          req = urllib.request.Request(url, headers={"Authorization": f"Bearer {token}"})
+          headers = {"Authorization": f"Bearer {token}"}
 
-          with urllib.request.urlopen(req) as resp:
-              repos = json.loads(resp.read().decode())
+          def get_json(url):
+              req = urllib.request.Request(url, headers=headers)
+              with urllib.request.urlopen(req) as resp:
+                  return json.loads(resp.read().decode())
 
-          cards = ['<p align="center">']
-          count = 0
-          for r in repos:
-              # Excluye el propio repo de perfil y los forks (quita "or r['fork']" si quieres incluir forks)
-              if r["name"] == user or r["fork"]:
-                  continue
-              name = r["name"]
-              repo_url = r["html_url"]
-              img_url = f"https://github-readme-stats.vercel.app/api/pin/?username={user}&repo={name}&theme=github_dark&bg_color=0d1117&border_color=30363d&show_owner=false"
-              cards.append(f'  <a href="{repo_url}"><img src="{img_url}" alt="{name}" /></a>')
-              count += 1
-          cards.append('</p>')
+          repos = get_json(f"https://api.github.com/users/{user}/repos?per_page=100&sort=updated")
+          filtered = [r for r in repos if r["name"] != user and not r["fork"]]
 
-          content = "\n".join(cards) if count > 0 else "_No hay repositorios públicos todavía._"
+          colors = {
+              "Python": "#3572A5", "JavaScript": "#f1e05a", "TypeScript": "#3178c6",
+              "C++": "#f34b7d", "C": "#555555", "HTML": "#e34c26", "CSS": "#563d7c",
+              "Shell": "#89e051", "Java": "#b07219", "Go": "#00ADD8", "Rust": "#dea584",
+              "Makefile": "#427819", "CMake": "#DA3434", "Dockerfile": "#384d54", "PLSQL" :"#dfa784"
+          }
+
+          cols = 2
+          card_w, card_h = 390, 102
+          gap = 14
+          rows = max(1, (len(filtered) + cols - 1) // cols)
+          total_w = cols * card_w + (cols - 1) * gap
+          total_h = rows * card_h + max(0, rows - 1) * gap
+
+          svg = [
+              f'<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="{total_h}" viewBox="0 0 {total_w} {total_h}">'
+          ]
+
+          for i, r in enumerate(filtered):
+              col = i % cols
+              row = i // cols
+              x = col * (card_w + gap)
+              y = row * (card_h + gap)
+              name = html.escape(r["name"][:34])
+              desc = html.escape((r["description"] or "Sin descripción")[:54])
+
+              # Obtener todos los lenguajes del repositorio ordenados por uso
+              langs_data = get_json(r["languages_url"])
+              langs = list(langs_data.keys()) if langs_data else ([r["language"]] if r["language"] else ["Code"])
+
+              svg.append(f'<rect x="{x+0.5}" y="{y+0.5}" width="{card_w-1}" height="{card_h-1}" rx="6" fill="#0d1117" stroke="#30363d" stroke-width="1"/>')
+              svg.append(f'<text x="{x+16}" y="{y+28}" fill="#58a6ff" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="14" font-weight="600">{name}</text>')
+              svg.append(f'<text x="{x+16}" y="{y+52}" fill="#8b949e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">{desc}</text>')
+
+              # Dibujar cada lenguaje con su círculo de color en fila
+              curr_x = x + 16
+              for lang in langs[:4]:  # Muestra hasta 4 lenguajes para que no desborde la tarjeta
+                  dot_color = colors.get(lang, "#8b949e")
+                  svg.append(f'<circle cx="{curr_x+5}" cy="{y+80}" r="5" fill="{dot_color}"/>')
+                  svg.append(f'<text x="{curr_x+15}" y="{y+84}" fill="#8b949e" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Helvetica,Arial,sans-serif" font-size="12">{html.escape(lang)}</text>')
+                  curr_x += 24 + len(lang) * 7.2
+
+          svg.append('</svg>')
+
+          with open("projects-card.svg", "w", encoding="utf-8") as f:
+              f.write("\n".join(svg))
 
           with open("README.md", "r", encoding="utf-8") as f:
               readme = f.read()
 
+          img_tag = '<p align="center">\n  <a href="https://github.com/dani333-git?tab=repositories"><img src="./projects-card.svg" alt="Mis Repositorios" /></a>\n</p>'
           new_readme = re.sub(
               r"(<!-- REPOS-LIST:START -->).*?(<!-- REPOS-LIST:END -->)",
-              f"\\1\n{content}\n\\2",
+              f"\\1\n{img_tag}\n\\2",
               readme,
               flags=re.DOTALL
           )
@@ -60,10 +97,10 @@ jobs:
               f.write(new_readme)
           EOF
 
-      - name: Guardar cambios en README.md
+      - name: Guardar cambios
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add README.md
-          git diff --staged --quiet || git commit -m "Actualiza tarjetas de repositorios"
+          git add projects-card.svg README.md
+          git diff --staged --quiet || git commit -m "Actualiza tarjetas con todos los lenguajes"
           git push
