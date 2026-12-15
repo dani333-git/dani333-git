@@ -4,8 +4,10 @@
 
 ### Mis Repositorios
 <!-- REPOS-LIST:START -->
-- **[Trabajofinal_interfaces](https://github.com/dani333-git/Trabajofinal_interfaces)** `JavaScript` — Trabajo final de Interfaces de usuario
-- **[Practica_ArquitecturaCompus](https://github.com/dani333-git/Practica_ArquitecturaCompus)** `C++` — Practica de arquitectura de computadores
+<p align="center">
+  <a href="https://github.com/dani333-git/Trabajofinal_interfaces"><img src="https://github-readme-stats.vercel.app/api/pin/?username=dani333-git&repo=Trabajofinal_interfaces&theme=github_dark&bg_color=0d1117&border_color=30363d&show_owner=false" alt="Trabajofinal_interfaces" /></a>
+  <a href="https://github.com/dani333-git/Practica_ArquitecturaCompus"><img src="https://github-readme-stats.vercel.app/api/pin/?username=dani333-git&repo=Practica_ArquitecturaCompus&theme=github_dark&bg_color=0d1117&border_color=30363d&show_owner=false" alt="Practica_ArquitecturaCompus" /></a>
+</p>
 <!-- REPOS-LIST:END -->
 
 <p align="center">
