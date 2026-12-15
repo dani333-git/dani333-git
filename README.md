@@ -23,5 +23,5 @@
 
 <h3 align="center">Tecnologías y Herramientas</h3>
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=py,js,html,css,linux,git,cpp,c,kubernetes&theme=dark&perline=7" alt="Stack" />
+  <img src="https://skillicons.dev/icons?i=vscode,figma,py,js,html,css,nodejs,linux,git,gitlab,cpp,c,cmake,kubernetes&theme=dark&perline=7" alt="Stack" />
 </p>
